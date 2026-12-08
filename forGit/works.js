@@ -1,6 +1,5 @@
 let slideIndex = 0;
 let slideIndex1 = 1;
-let slideIndex2 = 1;
 let timer;
 window.addEventListener("load", function() {
     showSlidesAuto();
@@ -20,8 +19,9 @@ function plusSlides1(n) {
 
 // Next2/previous2 controls
 function plusSlides2(n) {
-  showSlides2(slideIndex2 += n);
-  n > 0 ? nextPage2() : prevPage2();
+  const lastPage = Math.max(0, Math.ceil(apps2.length / getPageSize()) - 1);
+  currentPage2 = Math.max(0, Math.min(lastPage, currentPage2 + n));
+  renderApps2();
 }
 
 // Thumbnail image controls
@@ -60,21 +60,6 @@ function showSlides1(n) {
 
   slides1[slideIndex1-1].style.display = "block";
 }
-
-/*Next2/previous2 controls*/
-function showSlides2(n) {
-
-  let slides2 = document.getElementsByClassName("mySlides2");
-
-  if (n > slides2.length) {slideIndex2 = 1}
-  if (n < 1) {slideIndex2 = slides2.length}
-  for (let k = 0; k < slides2.length; k++) {
-    slides2[k].style.display = "none";
-  }
-
-  slides2[slideIndex2-1].style.display = "block";
-}
-
 
 function showSlidesAuto() {
   let i;
@@ -129,6 +114,10 @@ function renderApps() {
   if (!grid) return;
 
   const pageSize = getPageSize();
+  const lastPage = Math.max(0, Math.ceil(apps.length / pageSize) - 1);
+  currentPage = Math.min(currentPage, lastPage);
+  document.querySelector('#prevBtn').disabled = currentPage === 0;
+  document.querySelector('#nextBtn').disabled = currentPage === lastPage;
   const start = currentPage * pageSize;
   const end = start + pageSize;
   const pageApps = apps.slice(start, end);
@@ -152,6 +141,10 @@ function renderApps2() {
   if (!grid2) return;
 
   const pageSize2 = getPageSize();
+  const lastPage = Math.max(0, Math.ceil(apps2.length / pageSize2) - 1);
+  currentPage2 = Math.min(currentPage2, lastPage);
+  document.querySelector('.prev2').disabled = currentPage2 === 0;
+  document.querySelector('.next2').disabled = currentPage2 === lastPage;
   const start2 = currentPage2 * pageSize2;
   const end2 = start2 + pageSize2;
   const pageApps2 = apps2.slice(start2, end2);
@@ -203,30 +196,12 @@ function prevPage() {
   }
 }
 
-function nextPage2() {
-  const totalPages2 = Math.ceil(apps.length / getPageSize());
-  if (currentPage2 < totalPages2 - 1) {
-    currentPage2++;
-    renderApps2();
-  }
-}
-
-function prevPage2() {
-  if (currentPage2 > 0) {
-    currentPage2--;
-    renderApps2();
-  }
-}
-
-
 window.addEventListener("DOMContentLoaded", async () => {
   // 1) 앱 데이터 로드 & 첫 페이지 렌더
-  await initApps();
-  await initApps2();
+  await Promise.all([initApps(), initApps2()]);
 
   // 2) 앱 슬라이드/섹션 첫 화면 보이게
   showSlides1(1);
-  showSlides2(1);
 
 });
 
