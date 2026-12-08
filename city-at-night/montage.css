@@ -1,0 +1,33 @@
+.motion-edition .hero h1{font-size:clamp(2.65rem,5.3vw,5.65rem);line-height:1.08;letter-spacing:-.085em}
+.motion-edition .hero:before{background:linear-gradient(90deg,#07121af5,#07121ab0 35%,#07121a22 75%),linear-gradient(0deg,#08121bb0,transparent 43%)}
+@media(max-width:900px){
+  .motion-edition .hero h1{font-size:clamp(2.2rem,8vw,4.5rem);text-shadow:0 3px 16px #040a10cc}
+  .motion-edition .hero:before{background:linear-gradient(90deg,#07121a8f,#07121a12 78%),linear-gradient(0deg,#08121b88,transparent 36%)}
+}
+
+.motion-edition .hero--video-first:before{
+  background:linear-gradient(0deg,#08121bf5,#08121b9e 18%,transparent 52%);
+}
+.motion-edition .hero--video-first h1{
+  font-size:clamp(2.05rem,3.75vw,3.95rem);
+  letter-spacing:-.055em;
+  margin:10px 0 9px;
+}
+.hero--video-first .hero-inner{
+  max-width:480px;
+  text-shadow:0 2px 12px #03090e;
+}
+.hero--video-first h1 span{white-space:nowrap}
+.hero--video-first .search{height:44px;max-width:350px}
+.hero--video-first .results{max-width:350px}
+@media(max-width:900px){
+  .hero--video-first .motion-scene{object-position:54% center}
+  .motion-edition .hero--video-first h1{font-size:clamp(1.9rem,7.4vw,3.05rem)}
+}
+@media (max-width:900px) and (orientation:portrait) and (min-aspect-ratio:2/3){
+  .hero--video-first .motion-scene{
+    object-fit:contain;
+    object-position:center 22%;
+    background-color:#08121b;
+  }
+}
