@@ -1,299 +1,220 @@
-<!DOCTYPE HTML>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="layout/layout">
-		<head>
-			<title>앱·웹 개발 스튜디오 | 젠타이드랩스(ZENTIDE LABS)</title>
-            <meta charset="utf-8" />
-            <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-            <link rel="stylesheet" href="forGit/main.css" />
-            <noscript><link rel="stylesheet" href="forGit/noscript.css" /></noscript>
-			<meta name="google-site-verification" content="xVqZtrWP_luhLu9WNsSm22ejbNf_eYeeBIQbfuIgtlI" />
-			<meta name="naver-site-verification" content="f0f0ecfc3ecf64d91ab83222ae9db885262aa112" />
-			<!-- Google Adsense 광고 -->
-			<meta name="google-adsense-account" content="ca-pub-4109501701175817">
-			<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4109501701175817" crossorigin="anonymous"></script>
-			<meta name="description" content="ZENTIDE LABS 젠타이드랩스는 최신 IT 트렌드와 사용자 니즈를 분석하여 수익성과 완성도를 갖춘 React Native·Flutter기반 모바일 앱·웹 서비스를 개발하는 IT 전문 스튜디오입니다. 사용자 중심 맞춤형 앱 제작 및 웹 개발 전문.">
-			<meta name="keywords" content="젠타이드랩스, 젠타이드, 앱개발, 웹개발, IT외주, React Native·Flutter기반 앱 개발, 웹 개발 외주, 맞춤형 모바일앱 제작, 웹서비스 개발 전문.">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
 
-			<!-- Open Graph 공유링크 썸네일-->
-			<meta property="og:type" content="website" />
-			<meta property="og:title" content="ZENTIDE LABS | 앱·웹 개발 스튜디오" />
-			<meta property="og:description" content="젠타이드랩스(ZENTIDE LABS)는 React Native·Flutter 기반 모바일 앱·웹 서비스를 개발하는 IT 스튜디오입니다. 사용자 중심 맞춤형 앱 제작 및 웹 개발 전문" />
-			<meta property="og:url" content="https://www.zentidelabs.com" />
-			<meta property="og:image" content="https://www.zentidelabs.com/ZTL_logo_blue.png" />
+<link rel="icon" href="favicon.ico">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZENTIDE LABS : 모바일 소프트웨어 개발</title>
 
-			<!-- Favicon & App Icons -->
-			<link rel="icon" href="/favicon.ico?v=2">
-			<link rel="shortcut icon" href="/favicon.ico?v=2">
-			
-			<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
-			<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
-			
-			<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
-			
-			<!-- PWA Manifest -->
-			<link rel="manifest" href="/site.webmanifest">
-			
-			<!-- Theme Color (모바일 주소창 색상용) -->
-			<meta name="theme-color" content="#ffffff">
-        </head>
-		
-		<body class="landing">
-			<div id="page-wrapper">
-			<!-- Banner -->
-				<section id="banner">
-					 <!--Header-->
-					<header id="header">
-			            <h1 id="logo"><a href="index.html">ZENTIDE LABS</a></h1>
-						<nav id="nav">
-							<ul>
-								<li><a href="index.html">Main</a></li>
-								<li>
-									<a href="about.html">About</a>
-								</li>
-								<li>
-									<a href="works.html">Works</a>
-									<ul>
-										<li><a href="works.html">App</a></li>
-										<li><a href="works.html">Web</a></li>
-									</ul>
-								</li>
-								<li>
-									<a href="contact.html">Contact</a>
-								</li>
-							</ul>
-						</nav>
-			        </header>
-					<video id="bgVideo" class="banner-bg"
-					  autoplay
-					  muted
-					  loop
-					  playsinline
-					  webkit-playsinline
-					  preload="auto">
-					  <source src="/forGit/largemain1.mp4" type="video/mp4">
-					</video>
-					<div class="play-guide">
-						 <span> ▶　클릭하여 재생  </span>
-					</div>
-					<div class="content">
-						<header>
-							<h2>일상의 흐름을 만들다 <br>ZENTIDE LABS<br></h2>
-						</header>
-<!--						<span class="image"><img src="/images/ZTL3.png" alt="" /></span>-->
-					</div>
-					<a href="#one" class="goto-next scrolly">Next</a>
-				</section>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion/motion.css">
+<link rel="stylesheet" href="city-at-night/montage.css">
+<link rel="stylesheet" href="integrated.css">
+<script src="site.js" defer></script>
+<script src="integrated.js" defer></script>
+<script src="motion/motion.js?v=fold-poster" defer></script>
+<meta name="google-site-verification" content="xVqZtrWP_luhLu9WNsSm22ejbNf_eYeeBIQbfuIgtlI" />
+<meta name="naver-site-verification" content="f0f0ecfc3ecf64d91ab83222ae9db885262aa112" />
+<meta name="google-adsense-account" content="ca-pub-4109501701175817">
+<meta name="description" content="ZENTIDE LABS 젠타이드랩스는 최신 IT 트렌드와 사용자 니즈를 분석하여 수익성과 완성도를 갖춘 React Native·Flutter기반 모바일 앱·웹 서비스를 개발하는 IT 전문 스튜디오입니다. 사용자 중심 맞춤형 앱 제작 및 웹 개발 전문.">
+<meta name="keywords" content="젠타이드랩스, 젠타이드, 앱개발, 웹개발, IT외주, React Native·Flutter기반 앱 개발, 웹 개발 외주, 맞춤형 모바일앱 제작, 웹서비스 개발 전문.">
+<meta property="og:type" content="website" />
+<meta property="og:title" content="ZENTIDE LABS | 앱·웹 개발 스튜디오" />
+<meta property="og:description" content="젠타이드랩스(ZENTIDE LABS)는 React Native·Flutter 기반 모바일 앱·웹 서비스를 개발하는 IT 스튜디오입니다. 사용자 중심 맞춤형 앱 제작 및 웹 개발 전문" />
+<meta property="og:url" content="https://www.zentidelabs.com" />
+<meta property="og:image" content="https://www.zentidelabs.com/ZTL_logo_blue.png" />
+</head>
+<body class="motion-edition video-edition">
+<a class="skip" href="#home">본문 바로가기</a>
+<header class="header">
+  <a class="brand" href="#home" aria-label="ZENTIDE LABS 홈">
+    <svg class="brand-wave" viewBox="0 0 308 116" aria-hidden="true"><path d="M2 106 139 5c7-5 12-3 21 0l21 7c-20 14-29 43-15 62 18 26 77 31 140 22-31 15-111 25-149-4-22-17-27-43-10-70L7 114z"/></svg>
+    <span class="brand-name">ZENTIDE LABS</span>
+  </a>
+  <nav class="desktop-menu" aria-label="주 메뉴">
+    <a href="#home" aria-current="page">홈</a>
+    <a href="about.html">회사소개</a>
+    <a href="#development">개발분야</a>
+    <a href="works.html">제품</a>
+    <a href="contact.html">문의</a>
+  </nav>
+  <div class="utilities">
+    <details class="language-menu" translate="no">
+      <summary aria-label="사이트 언어 · Site language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="language-current">한국어</span></summary>
+      <div class="language-options">
+        <button type="button" data-language="ko" lang="ko">한국어</button>
+        <button type="button" data-language="en" lang="en">English</button>
+      </div>
+    </details>
+    <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-label="메뉴 열기"><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<dialog id="site-menu" aria-labelledby="menu-title">
+  <div class="menu-bar"><h2 id="menu-title">사이트 메뉴</h2><button class="close" type="button" aria-label="메뉴 닫기">×</button></div>
+  <nav aria-label="전체 메뉴">
+    <a href="#home" aria-current="page">홈</a>
+    <a href="about.html">회사소개</a>
+    <a href="#development">개발분야</a>
+    <a href="works.html">제품</a>
+    <a href="contact.html">문의</a>
+  </nav>
+</dialog>
+<nav class="section-nav" aria-label="섹션 이동">
+  <a href="#home" aria-label="홈" aria-current="location"></a>
+  <a href="#company" aria-label="회사 소개"></a>
+  <a href="#development" aria-label="개발 분야"></a>
+  <a href="#products" aria-label="제품"></a>
+  <a href="#contact" aria-label="연락처"></a>
+</nav>
+<main>
+  <section id="home" class="hero hero--video-first hero--route-active" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <video class="motion-scene hero-video" autoplay muted playsinline preload="auto" poster="city-at-night/coding-poster.webp" data-compact-landscape-poster="gangnam-preview/fold-coding-poster.webp" aria-hidden="true">
+        <source src="gangnam-preview/studio-team-mobile-compact.mp4?v=7" type="video/mp4" data-poster="gangnam-preview/mobile-coding-poster-v6.webp" media="(max-width: 600px) and (orientation: portrait)">
+        <source src="gangnam-preview/studio-team-review-compact.mp4?v=5" type="video/mp4">
+      </video>
+      <svg class="hero-route" viewBox="857 38 382 700" aria-hidden="true" focusable="false">
+        <defs><clipPath id="hero-phone-silhouette"><path d="M958 45Q934 45 925 72L863 661Q859 690 884 703L1118 731Q1151 737 1170 711L1230 88Q1237 44 1197 41Z"/></clipPath></defs>
+        <g clip-path="url(#hero-phone-silhouette)">
+        <image href="motion/phone.webp" width="1440" height="810"/>
+        <path class="hero-route-path" fill="none" d="M924 536 C947 495 973 445 993 415 S1086 394 1116 348 Q1123 338 1119 330 L1099 297 L1131 270 L1166 228"/>
+          <circle class="hero-route-dot" cx="924" cy="536" r="10" fill="#93ffff" stroke="#16738b" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">모바일 앱 · 소프트웨어 개발 스튜디오</p>
+      <h1 id="hero-title"><span>내일의 변화를</span><br><span>개발합니다.</span></h1>
+      <form class="search" role="search" data-products="works.html" data-company="about.html" data-contact="contact.html">
+        <label class="sr-only" for="query">사이트 검색</label>
+        <input id="query" name="query" type="search" placeholder="앱, 개발 분야, 회사 정보 검색" autocomplete="off" required>
+        <button type="submit" aria-label="검색"><i aria-hidden="true"></i></button>
+      </form>
+      <div class="results" hidden aria-live="polite"></div>
+    </div>
+    <button class="motion-toggle" type="button" aria-label="배경 움직임 일시정지" hidden><span class="hero-playback-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path class="pause-bars" d="M7 4v12m6-12v12"/><path class="play-arrow" d="m7 4 9 6-9 6z"/></svg></span></button>
+    <a class="hero-next" href="#company" aria-label="아래로 이동 · 회사소개">
+      <span aria-hidden="true">Next</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 9 8 8 8-8"/></svg>
+    </a>
+    <a class="scroll-link" href="works.html">제품 보기<span aria-hidden="true"></span></a>
+  </section>
+  <div class="main-sections">
+  <section id="company" class="panel company">
+    <div class="frame">
+      <p class="eyebrow">ABOUT</p>
+      <div class="company-copy"><h2>일상에 필요한 기술을 구현합니다.</h2><p>젠타이드랩스는 모바일 앱과 웹을 개발하는 스튜디오입니다. 사용자가 필요한 기능에 빠르게 닿을 수 있도록 화면을 설계하고, 출시 이후에도 사용 흐름과 안정성을 살핍니다.</p></div>
+    </div>
+    <a class="hero-next" href="#development" aria-label="아래로 이동 · 개발분야">
+      <span aria-hidden="true">Next</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 9 8 8 8-8"/></svg>
+    </a>
+  </section>
+  <section id="development" class="panel development">
+    <div class="frame editorial">
+      <header class="section-label"><p class="eyebrow">DEVELOPMENT</p><h2>개발 분야</h2></header>
+      <div class="rows">
+        <details open><summary>모바일 앱</summary><p>기획과 화면 설계부터 모바일 앱 개발, 테스트, 출시 후 운영까지 이어서 진행합니다.</p></details>
+        <details><summary>반응형 웹사이트</summary><p>회사와 제품을 소개하는 웹사이트를 데스크톱, 태블릿, 모바일 화면에 맞춰 개발합니다.</p></details>
+        <details><summary>API 개발</summary><p>앱과 웹에서 필요한 데이터를 주고받을 수 있도록 API를 설계하고, 외부 서비스 연동을 구현합니다.</p></details>
+        <details><summary>데스크톱 소프트웨어</summary><p>이미지 편집 도구나 업무용 프로그램처럼 PC에서 사용하는 응용 소프트웨어를 개발합니다.</p></details>
+      </div>
+    </div>
+    <a class="hero-next" href="#products" aria-label="아래로 이동 · 제품">
+      <span aria-hidden="true">Next</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 9 8 8 8-8"/></svg>
+    </a>
+  </section>
+  <section id="products" class="panel products">
+    <div class="frame">
+      <header class="section-label apps-heading">
+        <p class="eyebrow">SOFTWARE</p>
+        <div><h2>제품</h2><a href="works.html">전체 보기 <span aria-hidden="true">›</span></a></div>
+      </header>
+      <div class="product-grid">
+        <article class="product-card product-card--live">
+          <a class="product-preview" href="appDetail.html?id=app001" aria-label="싱크홀세이프 상세 보기">
+            <img src="forGit/apps/sinkholeSafe/SinkholeSafe_1.webp" alt="싱크홀세이프 앱 화면" loading="lazy">
+            <img src="forGit/apps/sinkholeSafe/SinkholeSafe_2.webp" alt="" loading="lazy">
+          </a>
+          <h3>싱크홀세이프</h3>
+          <p class="product-category">생활 안전 · Android</p>
+          <p>싱크홀 사고 이력을 지도에서 확인하고 이동 경로를 기록하는 Android 앱입니다.</p>
+          <a class="text-link" href="appDetail.html?id=app001">앱 상세 보기 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="product-card">
+          <div class="product-preview category-preview" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13h4l2-5 4 9 2-4h6"/></svg></div>
+          <h3>건강·운동</h3>
+          <p>운동과 건강 습관을 기록하는 앱</p>
+        </article>
+        <article class="product-card">
+          <div class="product-preview category-preview" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 10h8m-8 3h5"/></svg></div>
+          <h3>소셜·커뮤니티</h3>
+          <p>사람을 만나고 관심사를 나누는 앱</p>
+        </article>
+        <article class="product-card">
+          <div class="product-preview category-preview" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8m-8 4h8m-8 4h4"/></svg></div>
+          <h3>업무·생산성</h3>
+          <p>일정과 할 일을 정리하는 앱</p>
+        </article>
+      </div>
+    </div>
+    <a class="hero-next" href="#contact" aria-label="아래로 이동 · Contact us">
+      <span aria-hidden="true">Next</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 9 8 8 8-8"/></svg>
+    </a>
+  </section>
+  <section id="contact" class="legacy-contact" aria-labelledby="contact-title">
+    <div class="frame">
+      <h2 id="contact-title">Contact us</h2>
+      <div class="contact-stores">
+        <a href="https://play.google.com/store/apps/dev?id=4961432019107368615" target="_blank" rel="noopener">
+          <img src="forGit/GetItOnGooglePlay_Badge_Web_color_Korean.svg" alt="Google Play에서 다운로드" width="196" height="58">
+        </a>
+        <a href="https://apps.apple.com/kr/app/idXXXXXXXXX" target="_blank" rel="noopener">
+          <img src="forGit/Download_on_the_App_Store_Badge_KR_RGB_wht_100317.svg" alt="App Store에서 다운로드" width="196" height="58">
+        </a>
+      </div>
+      <div class="contact-icons">
+        <a href="contact.html" aria-label="문의하기">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c-7.1 0-12.5 4.5-12.5 10.3 0 2.5 1.1 4.7 3 6.5l-2.4 5.3 6.2-2.8c1.7.7 3.6 1.1 5.7 1.1 7 0 12.5-4.5 12.5-10.1C28.5 9 23 4.5 16 4.5Z"/></svg>
+        </a>
+        <a href="mailto:zentidelabs@naver.com" aria-label="이메일">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6.5" width="26" height="19" rx="3"/><path d="m4 9 12 9L28 9"/></svg>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/><circle cx="23" cy="9.5" r="1"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="bottom-ad-section" aria-label="광고">
+      <div class="bottom-ad-label">광고</div>
+      <ins class="adsbygoogle bottom-ad" data-ad-client="ca-pub-4109501701175817" data-ad-slot="8735819535"></ins>
+    </div>
+  </section>
+  </div>
+</main>
+<footer class="legacy-footer">
+  <div class="frame">
+    <div class="footer-meta">
+      <ul class="legacy-footer-links">
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="legal.html">이용약관</a></li>
+        <li><a class="footer-icon" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7"/></svg></a></li>
+        <li><a class="footer-icon" href="mailto:zentidelabs@naver.com" aria-label="이메일"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg></a></li>
+      </ul>
+      <small class="legal-copyright">Copyright © ZENTIDE LABS. All rights reserved.</small>
+    </div>
+    <svg class="footer-wordmark" viewBox="0 0 1000 120" aria-hidden="true" focusable="false">
+      <defs><radialGradient id="footer-wordmark-shade" cx="43%" cy="75%" r="55%">
+        <stop stop-color="#172631"/><stop offset="1" stop-color="#121618"/>
+      </radialGradient></defs>
+      <text x="0" y="121" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#footer-wordmark-shade)">ZENTIDE LABS</text>
+    </svg>
 
-			<!-- One -->
-				<section id="one" class="spotlight style1 bottom">
-					<span class="image fit main"><img src="forGit/labs10.jpg" alt="" /></span>
-					<div class="content">
-						<div class="container">
-							<div class="row">
-								<div class="col-4 col-12-medium">
-									<header>
-										<h2>ZENTIDE LABS</h2>
-										<h3>젠타이드랩스</h3>
-										<h5>We Shape the Flow of Tomorrow.</h5>
-									</header>
-									<ul class="actions">
-										<li><a href="about.html" class="button">About</a></li>
-									</ul>
-								</div>
-								<div class="col-4 col-12-medium">
-									<p>Z(미래) + Generation(창조) + Tide(흐름) <br>
-										= 세상의 흐름을 개발하다<br>
-										작은 아이디어 하나가 일상의 큰 흐름을 만든다는 철학을 바탕으로,
-										최신 IT 트렌드와 사용자 니즈를 깊이 있게 분석하여 수익성과 완성도를 동시에 갖춘 모바일 앱·웹 서비스를 개발합니다.<br>
-									</p>
-								</div>
-								<div class="col-4 col-12-medium only-desktop">
-									<p>Z (Future) + Generation (Creation) + Tide (Flow)<br>
-										= We Shape the Flow of Tomorrow<br>
-										Inspired by the belief that even the smallest idea can transform daily life into a meaningful current,
-										we craft high-quality mobile app and web solutions by thoroughly analyzing emerging IT trends and real user demands — balancing innovation, profitability, and completion.<br/><br/></p>
-								</div>
-							</div>
-						</div>
-					</div><br class="only-mobile">
-					<a href="#two" class="goto-next scrolly">Next</a>
-				</section>
-
-			<!-- Two -->
-				<section id="two" class="spotlight style2 right">
-					<span class="image fit main"><img src="forGit/labs19.jpg" width="100"></span>
-					<div class="content">
-						<header>
-							<h2>모바일 앱</h2>
-							<h3>MOBILE APP</h3>
-						</header>
-						<p>- Mobile app<br>
-							- Android<br>
-							- iOS<br>
-							- React Native / Flutter<br>
-							- CrossPlatform app<br>
-						</p>
-						<p class="only-desktop">ZENTIDE LABS develops Mobile apps, Website, etc.</p>
-						<ul class="actions">
-							<li><a href="works.html" class="button">Go</a></li>
-						</ul>
-					</div><br class="only-mobile">
-					<a href="#three" class="goto-next scrolly">Next</a>
-				</section>
-
-			<!-- Three -->
-				<section id="three" class="spotlight style3 left">
-					<span class="image fit main bottom"><img src="forGit/labs13.jpg" alt="" /></span>
-					<div class="content">
-						<header>
-							<h2>홈페이지 / 웹 사이트제작</h2>
-							<h3>WEBSITE</h3>
-						</header>
-						<p>- 회사 / 제품·서비스 소개 페이지<br>
-							- 브랜드 소개 / 연락처 / 문의<br>
-							- 반응형 웹
-						</p>
-						<p class="only-desktop">ZENTIDE LABS develops Mobile apps, Website, etc.</p>
-						<ul class="actions">
-							<li><a href="works.html" class="button">Go</a></li>
-						</ul>
-					</div><br class="only-mobile">
-					<a href="#four" class="goto-next scrolly">Next</a>
-				</section>
-
-			<!-- Four -->
-				<section id="four" class="wrapper style1 special fade-up">
-					<div class="container">
-						<header class="major">
-							<h2>Contact us</h2>
-							<p></p>
-						</header>
-						<div class="contactBox">
-
-							  <!--  Row 1: Store badges -->
-							  <div class="storeRow">
-									<a href="https://play.google.com/store/apps/dev?id=4961432019107368615" target="_blank" rel="noopener">
-									  <img src="forGit/GetItOnGooglePlay_Badge_Web_color_Korean.svg"
-										   alt="Get it on Google Play"
-										   class="storeBadge">
-									</a>
-								
-									<a href="https://apps.apple.com/kr/app/idXXXXXXXXX" target="_blank" rel="noopener">
-									  <img src="forGit/Download_on_the_App_Store_Badge_KR_RGB_wht_100317.svg"
-										   alt="Download on the App Store"
-										   class="storeBadge">
-									</a>
-							  </div>
-							
-							  <!--  Row 2: Contact icons -->
-							  <div class="iconRow">
-									<div class="contactItem">
-									  <a href="contact.html" title="Contact" aria-label="Contact">
-										<span class="icon solid alt major fa-comment"></span>
-									  </a>
-									</div>
-								
-									<div class="contactItem">
-									  <a href="mailto:zentidelabs@naver.com" title="E-mail" aria-label="E-mail">
-										<span class="icon solid alt major fa-envelope"></span>
-									  </a>
-									</div>
-								
-									<div class="contactItem">
-									  <a href="https://www.instagram.com/" target="_blank" rel="noopener"
-										 title="Instagram" aria-label="Instagram">
-										<span class="icon brands alt major fa-instagram"></span>
-									  </a>
-									</div>
-							  </div>
-						
-						</div>
-					</div>
-				</section>
-			</div>
-			
-			<!-- 광고 영역 -->
-			
-			<!-- 수평형 -->
-			<!-- 하단 배너 광고 -->
-			<div class="bottom-ad-section">
-			    <div class="bottom-ad-inner">
-			
-			        <div class="bottom-ad-label">광고</div>
-			
-			        <ins class="adsbygoogle bottom-ad"
-			             style="display:inline-block;border: 1px solid #4b4d57;"
-			             data-ad-client="ca-pub-4109501701175817"
-			             data-ad-slot="8735819535">
-			        </ins>
-			
-			    </div>
-			</div>
-			
-			<script>
-			    (adsbygoogle = window.adsbygoogle || []).push({});
-			</script>
-
-			<!--AdFit 광고-->
-			<!-- <ins class="kakao_ad_area" style="display:none;" data-ad-unit = "DAN-QsRLFaoCrpqBdKut" data-ad-width = "728" data-ad-height = "90"></ins>
-			<script type="text/javascript" src="//t1.daumcdn.net/kas/static/ba.min.js" async></script> -->
-			<footer id="footer">
-		        <ul class="copyright">
-					<li class="line2"><span>ZENTIDE LABS</span><span class="line2">|</span>
-						<a href="privacy.html">개인정보처리방침</a><span class="line2">|</span>
-						<a href="terms.html">서비스 이용약관</a><span class="line2">|</span>
-					</li>
-					<li class="line2">
-						<a href="location.html">위치 이용약관</a><span class="line2">|</span>
-						<a href="https://www.instagram.com/" target="_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a><span class="line2">|</span>
-						<a href="mailto:zentidelabs@naver.com" target="_blank" class="icon solid alt fa-envelope"><span class="label">Email</span></a><span class="line2">|</span>
-					</li>
-					<li class="line2">   
-						<span>Copyright© ZENTIDE LABS All Rights Reserved. </span>
-					</li>
-				</ul>
-		    </footer>
-			<script src="forGit/jquery.min.js"></script>
-		    <script src="forGit/jquery.scrolly.min.js"></script>
-		    <script src="forGit/jquery.dropotron.min.js"></script>
-		    <script src="forGit/jquery.scrollex.min.js"></script>
-		    <script src="forGit/browser.min.js"></script>
-		    <script src="forGit/breakpoints.min.js"></script>
-		    <script src="forGit/util.js"></script>
-		    <script src="forGit/main.js"></script>
-			
-
-			<script>
-				  window.addEventListener("load", () => {
-				    const v = document.getElementById("bgVideo");
-				    if (!v) return;
-				
-				    v.muted = true;
-				    v.playsInline = true;
-				
-				    const tryPlay = () => v.play().catch(() => {});
-				
-				    // 로드 직후 1번
-				    tryPlay();
-				
-				    // 첫 렌더 타이밍 이슈 방지로 0.3초 후 1번 더
-				    setTimeout(tryPlay, 300);
-				
-				    // 유저가 한번이라도 터치하면 autoplay 제한 풀리는 경우 많음
-				    ["touchstart", "click"].forEach(evt => {
-				      document.addEventListener(evt, tryPlay, { once: true, passive: true });
-				    });
-				
-				    // 탭 전환 후 다시 멈추는 경우
-				    document.addEventListener("visibilitychange", () => {
-				      if (!document.hidden) tryPlay();
-				    });
-				  });
-			</script>
-			
-			<a href="#page-wrapper" class="float-top show" aria-label="맨 위로">
-			  <img src="forGit/arrow-up.svg" alt="Top">
-			</a>
-		</body>
-		
+  </div>
+</footer>
+<a class="back-to-top" href="#home" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</body>
 </html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZENTIDE LABS : 이용약관</title>
+  <script>
+    const page = location.hash === '#location' ? 'location.html' : 'terms.html';
+    const destination = new URL(page, location.href);
+    destination.search = location.search;
+    location.replace(destination.href);
+  </script>
+</head>
+<body>
+  <nav aria-label="약관 종류">
+    <a href="terms.html">서비스 이용약관</a>
+    <a href="location.html">위치정보 이용약관</a>
+  </nav>
+</body>
+</html>

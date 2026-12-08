@@ -1,162 +1,140 @@
-<!DOCTYPE HTML>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="layout/layout">
-	<head>
-		<title>ZENTIDE LABS : CONTACT</title>
-		<meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-        <noscript><link rel="stylesheet" href="forGit/noscript.css" /></noscript>
-		<link rel="stylesheet" href="forGit/main.css" />
-		<meta name="google-site-verification" content="xVqZtrWP_luhLu9WNsSm22ejbNf_eYeeBIQbfuIgtlI" />
-		<meta name="naver-site-verification" content="f0f0ecfc3ecf64d91ab83222ae9db885262aa112" />
-		<!-- Google Adsense 광고 -->
-		<meta name="google-adsense-account" content="ca-pub-4109501701175817">
-		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4109501701175817" crossorigin="anonymous"></script>
-		<meta name="description" content="ZENTIDE LABS 젠타이드랩스 모바일 앱·웹 개발관련 문의 페이지입니다. React Native, Flutter기반 앱 제작, 앱 오류신고, 유지보수, 외주 개발 상담페이지">
-		<meta name="keywords" content="앱개발 문의,웹개발 상담,앱외주,IT외주,React Native Flutter기반 앱 개발, 웹 개발 외주">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
 
-		<!-- Open Graph 공유링크 썸네일-->
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content="ZENTIDE LABS | 앱·웹 개발 스튜디오" />
-		<meta property="og:description" content="젠타이드랩스(ZENTIDE LABS)는 React Native·Flutter 기반 모바일 앱·웹 서비스를 개발하는 IT 스튜디오입니다. 사용자 중심 맞춤형 앱 제작 및 웹 개발 전문" />
-		<meta property="og:url" content="https://www.zentidelabs.com" />
-		<meta property="og:image" content="https://www.zentidelabs.com/ZTL_logo_blue.png" />
-		
-		<!-- Favicon & App Icons -->
-		<link rel="icon" href="/favicon.ico?v=2">
-		<link rel="shortcut icon" href="/favicon.ico?v=2">
-		
-		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
-		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
-		
-		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
-		
-		<!-- PWA Manifest -->
-		<link rel="manifest" href="/site.webmanifest">
-		
-		<!-- Theme Color (모바일 주소창 색상용) -->
-		<meta name="theme-color" content="#ffffff">
-	</head>
-	<body>
-		<div id="page-wrapper">
-			<!-- Header -->
-				<header id="header">
-			            <h1 id="logo"><a href="index.html">ZENTIDE LABS</a></h1>
-			            <nav id="nav">
-			                <ul>
-			                    <li><a href="index.html">Main</a></li>
-			                    <li>
-			                        <a href="about.html">About</a>
-			                    </li>
-			                    <li>
-			                        <a href="works.html">Works</a>
-			                        <ul>
-			                            <li><a href="works.html">App</a></li>
-			                            <li><a href="works.html">Web</a></li>
-			                        </ul>
-			                    </li>
-			                    <li>
-			                        <a href="contact.html">Contact</a>
-			                    </li>
-			                </ul>
-			            </nav>
-			    </header>
-			<!-- Main -->
-				<!-- <div id="main" class="wrapper style1"> -->
-				<div id="main" class="wrapper style1 brand-page">
-					<div class="container">
-						<header class="major">
-							<h2 style="margin:0">문의남기기</h2>
-						</header><br/>
-								<!-- Contents -->
-						<div class="contact-center">
-							<div class="contact-box">
-								<div class="col-8 col-12-medium imp-medium">
-									<blockquote style="padding:0; "><h4>　CONTACT > 문의남기기</h4></blockquote>
-									<blockquote style="padding:0; ">
-										<h6>　건의사항 및 오류 관련 문의, 기타 프로젝트 문의 남겨주세요.<br></h6>
-										<h6>　업무 특성상 즉각적인 응답은 어려울 수 있으며, 확인 후 순차적으로 회신드리겠습니다.<br></h6>
-									</blockquote><br>
-									<section>
-										<!-- <form role="form" action="https://formspree.io/f/mvzgvbeq" method="POST" enctype="multipart/form-data"> -->
-										<form role="form" action="https://formspree.io/f/mvzgvbeq" method="POST">
+<link rel="icon" href="favicon.ico">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZENTIDE LABS : 문의</title>
 
-											<div class="row gtr-uniform gtr-50 contact-form">
+<link rel="stylesheet" href="forGit/main.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion/motion.css">
+<link rel="stylesheet" href="integrated.css">
+<script src="site.js" defer></script>
+<script src="integrated.js" defer></script>
+<meta name="google-site-verification" content="xVqZtrWP_luhLu9WNsSm22ejbNf_eYeeBIQbfuIgtlI" />
+<meta name="naver-site-verification" content="f0f0ecfc3ecf64d91ab83222ae9db885262aa112" />
+<meta name="google-adsense-account" content="ca-pub-4109501701175817">
+<meta name="description" content="ZENTIDE LABS 젠타이드랩스 모바일 앱·웹 개발관련 문의 페이지입니다. React Native, Flutter기반 앱 제작, 앱 오류신고, 유지보수, 외주 개발 상담페이지">
+<meta name="keywords" content="앱개발 문의,웹개발 상담,앱외주,IT외주,React Native Flutter기반 앱 개발, 웹 개발 외주">
+<meta property="og:type" content="website" />
+<meta property="og:title" content="ZENTIDE LABS | 앱·웹 개발 스튜디오" />
+<meta property="og:description" content="젠타이드랩스(ZENTIDE LABS)는 React Native·Flutter 기반 모바일 앱·웹 서비스를 개발하는 IT 스튜디오입니다. 사용자 중심 맞춤형 앱 제작 및 웹 개발 전문" />
+<meta property="og:url" content="https://www.zentidelabs.com" />
+<meta property="og:image" content="https://www.zentidelabs.com/ZTL_logo_blue.png" />
+</head>
+<body class="motion-edition">
+<a class="skip" href="#contact-main">본문 바로가기</a>
+<header class="header">
+  <a class="brand" href="index.html" aria-label="ZENTIDE LABS 홈">
+    <svg class="brand-wave" viewBox="0 0 308 116" aria-hidden="true"><path d="M2 106 139 5c7-5 12-3 21 0l21 7c-20 14-29 43-15 62 18 26 77 31 140 22-31 15-111 25-149-4-22-17-27-43-10-70L7 114z"/></svg>
+    <span class="brand-name">ZENTIDE LABS</span>
+  </a>
+  <nav class="desktop-menu" aria-label="주 메뉴">
+    <a href="index.html">홈</a>
+    <a href="about.html">회사소개</a>
+    <a href="index.html#development">개발분야</a>
+    <a href="works.html">제품</a>
+    <a href="contact.html" aria-current="page">문의</a>
+  </nav>
+  <div class="utilities">
+    <details class="language-menu" translate="no">
+      <summary aria-label="사이트 언어 · Site language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="language-current">한국어</span></summary>
+      <div class="language-options">
+        <button type="button" data-language="ko" lang="ko">한국어</button>
+        <button type="button" data-language="en" lang="en">English</button>
+      </div>
+    </details>
+    <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-label="메뉴 열기"><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<dialog id="site-menu" aria-labelledby="menu-title">
+  <div class="menu-bar"><h2 id="menu-title">사이트 메뉴</h2><button class="close" type="button" aria-label="메뉴 닫기">×</button></div>
+  <nav aria-label="전체 메뉴">
+    <a href="index.html">홈</a>
+    <a href="about.html">회사소개</a>
+    <a href="index.html#development">개발분야</a>
+    <a href="works.html">제품</a>
+    <a href="contact.html" aria-current="page">문의</a>
+  </nav>
+</dialog>
+<main id="contact-main" class="about-detail contact-detail" data-title-en="ZENTIDE LABS : Contact">
+  <div class="frame">
+    <header class="about-intro">
+      <p class="eyebrow">CONTACT</p>
+      <h1>문의 남기기</h1>
+      <p>건의사항, 오류 신고, 프로젝트 관련 문의를 남겨주세요. 확인 후 순차적으로 회신드리겠습니다.</p>
+    </header>
+    <div class="contact-center">
+      <form role="form" action="https://formspree.io/f/mvzgvbeq" method="POST">
 
-												<div class="col-3 col-12-small">
-													<select name="category" id="category" required>
-														<option value="">- 카테고리 선택 -</option>
-														<option value="App">App</option>
-														<option value="Web">Web</option>
-														<option value="etc">기타문의</option>
-													</select>
-												</div>
+        <div class="row gtr-uniform gtr-50 contact-form">
 
-												<div class="col-3 col-12-small">
-													<input type="text" name="memberId" id="memberId" placeholder="작성자 / 이메일" required />
-												</div>
+          <div class="col-3 col-12-small">
+            <select name="category" id="category" required>
+              <option value="">- 카테고리 선택 -</option>
+              <option value="App">App</option>
+              <option value="Web">Web</option>
+              <option value="etc">기타문의</option>
+            </select>
+          </div>
 
-												<!-- <div class="col-6 col-12-small">
-													<input type="file" name="files" id="files" />
-												</div> -->
-												<div class="col-6 col-12-small">
-													<input type="text" name="file" id="files" placeholder="(선택) 스크린샷 url" >
-												</div>
+          <div class="col-3 col-12-small">
+            <input type="text" name="memberId" id="memberId" placeholder="작성자 / 이메일" required />
+          </div>
 
-												<div class="col-12">
-													<input type="text" name="title" id="title" placeholder="제목을 입력하세요" required />
-												</div>
+          <!-- <div class="col-6 col-12-small">
+            <input type="file" name="files" id="files" />
+          </div> -->
+          <div class="col-6 col-12-small">
+            <input type="text" name="file" id="files" placeholder="(선택) 스크린샷 url" >
+          </div>
 
-												<div class="col-12">
-													<textarea name="content" id="content" rows="6" placeholder="내용을 입력하세요" style="resize:none;" minlength="20" required></textarea>
-												</div>
+          <div class="col-12">
+            <input type="text" name="title" id="title" placeholder="제목을 입력하세요" required />
+          </div>
 
-												<div class="col-12">
-													<input type="checkbox" id="pub" name="pub">
-													<label for="pub">비공개</label>
-												</div>
+          <div class="col-12">
+            <textarea name="content" id="content" rows="6" placeholder="내용을 입력하세요" style="resize:none;" minlength="20" required></textarea>
+          </div>
 
-												<div class="col-12">
-													<ul class="actions contact-actions">
-														<li><input type="submit" value="전송" class="button primary small" /></li>
-														<li><input type="button" class="button small" value="취소" onclick="history.back();" /></li>
-													</ul>
-												</div>
-											</div>
-										</form>
-									</section>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-		</div>
-		<footer id="footer">
-			<ul class="copyright">
-				<li class="line2"><span>ZENTIDE LABS</span><span class="line2">|</span>
-					<a href="privacy.html">개인정보처리방침</a><span class="line2">|</span>
-					<a href="terms.html">서비스 이용약관</a><span class="line2">|</span>
-				</li>
-				<li class="line2">
-					<a href="location.html">위치 이용약관</a><span class="line2">|</span>
-					<a href="https://www.instagram.com/" target="_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a><span class="line2">|</span>
-					<a href="mailto:zentidelabs@naver.com" target="_blank" class="icon solid alt fa-envelope"><span class="label">Email</span></a><span class="line2">|</span>
-				</li>
-				<li class="line2">   
-					<span>Copyright© ZENTIDE LABS All Rights Reserved. </span>
-				</li>
-			</ul>
-		</footer>
-		<script src="forGit/jquery.min.js"></script>
-		<script src="forGit/jquery.scrolly.min.js"></script>
-	    <script src="forGit/jquery.dropotron.min.js"></script>
-	    <script src="forGit/jquery.scrollex.min.js"></script>
-	    <script src="forGit/browser.min.js"></script>
-	    <script src="forGit/breakpoints.min.js"></script>
-	    <script src="forGit/util.js"></script>
-	    <script src="forGit/main.js"></script>
-		<a href="#page-wrapper" class="float-top show" aria-label="맨 위로">
-			  <img src="forGit/arrow-up.svg" alt="Top">
-		</a>
-	</body>
+          <div class="col-12">
+            <input type="checkbox" id="pub" name="pub">
+            <label for="pub">비공개</label>
+          </div>
+
+          <div class="col-12">
+            <ul class="actions contact-actions">
+              <li><input type="submit" value="전송" class="button primary small" /></li>
+              <li><input type="button" class="button small" value="취소" onclick="history.back();" /></li>
+            </ul>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<footer class="legacy-footer">
+  <div class="frame">
+    <div class="footer-meta">
+      <ul class="legacy-footer-links">
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="legal.html">이용약관</a></li>
+        <li><a class="footer-icon" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7"/></svg></a></li>
+        <li><a class="footer-icon" href="mailto:zentidelabs@naver.com" aria-label="이메일"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg></a></li>
+      </ul>
+      <small class="legal-copyright">Copyright © ZENTIDE LABS. All rights reserved.</small>
+    </div>
+    <svg class="footer-wordmark" viewBox="0 0 1000 120" aria-hidden="true" focusable="false">
+      <defs><radialGradient id="footer-wordmark-shade" cx="43%" cy="75%" r="55%">
+        <stop stop-color="#172631"/><stop offset="1" stop-color="#121618"/>
+      </radialGradient></defs>
+      <text x="0" y="121" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#footer-wordmark-shade)">ZENTIDE LABS</text>
+    </svg>
+
+  </div>
+</footer>
+<a class="back-to-top" href="#contact-main" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</body>
 </html>
-
