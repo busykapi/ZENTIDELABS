@@ -7,23 +7,28 @@ const search = document.querySelector('.search');
 if (search) {
   const results = document.querySelector('.results');
   const pages = [
-    ['제품 · SinkholeSafe', search.dataset.products || '#products', '앱 안드로이드 android 싱크홀 싱크홀세이프 지도 위치 기록 안전 제품'],
-    ['개발 분야', '#development', '앱 웹 IT 지도 위치 서비스 기획 개발 모바일 반응형 홈페이지'],
-    ['회사 소개', search.dataset.company || '#company', '젠타이드랩스 ZENTIDE LABS 회사 스튜디오'],
-    ['연락처', search.dataset.contact || '#contact', '문의 연락처 이메일 메일 contact']
+    ['싱크홀세이프', 'SinkholeSafe', search.dataset.products || '#products'],
+    ['제품', 'Products', search.dataset.products || '#products'],
+    ['개발 분야', 'Development', '#development'],
+    ['회사 소개', 'About', search.dataset.company || '#company'],
+    ['문의', 'Contact', search.dataset.contact || '#contact']
   ];
 
-  search.addEventListener('submit', event => {
-    event.preventDefault();
-    const query = new FormData(search).get('query').trim().toLowerCase();
+  function normalizeSearch(text) {
+    return text.toLowerCase().replace(/\s+/g, '');
+  }
+
+  function showSearchResults(submitted = false) {
+    const query = normalizeSearch(new FormData(search).get('query'));
     results.replaceChildren();
     if (!query) {
       results.hidden = true;
       return;
     }
-    const matches = pages.filter(([label, , keywords]) =>
-      query.split(/\s+/).every(word => (label + ' ' + keywords).toLowerCase().includes(word))
-    );
+    const english = document.documentElement.lang === 'en';
+    const matches = pages
+      .map(([korean, translated, href]) => [english ? translated : korean, href])
+      .filter(([label]) => normalizeSearch(label).includes(query));
     for (const [label, href] of matches) {
       const link = document.createElement('a');
       link.textContent = label;
@@ -31,11 +36,20 @@ if (search) {
       link.addEventListener('click', () => { results.hidden = true; });
       results.append(link);
     }
-    if (!matches.length) results.textContent = '검색 결과가 없습니다.';
-    results.hidden = false;
-  });
+    if (!matches.length && submitted) {
+      results.textContent = english ? 'No results found.' : '검색 결과가 없습니다.';
+    }
+    results.hidden = !matches.length && !submitted;
+  }
 
-  search.addEventListener('input', () => { results.hidden = true; });
+  search.addEventListener('submit', event => {
+    event.preventDefault();
+    showSearchResults(true);
+  });
+  search.addEventListener('input', () => showSearchResults());
+  document.addEventListener('site-language-change', () => {
+    if (!results.hidden) showSearchResults();
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') results.hidden = true;
   });

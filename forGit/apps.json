@@ -20,6 +20,7 @@
     ],
 
     "features": [
+      "안전이동 경로·거리·시간 기록, 내 길 다시 보기·따라가기·점검 및 경로 이탈 알림",
       "공공데이터 기반 전국 싱크홀 사고 위치 및 상세정보 지도 조회",
       "시·도, 시·군·구, 동, 상세주소를 지원하는 지역·주소 통합 검색",
       "현재 위치 기준 반경 500m 사고지역 진입 알림 및 백그라운드 위치 확인",
@@ -38,8 +39,24 @@
       "forGit/apps/sinkholeSafe/SinkholeSafe_5.webp"
     ],
 
+    "english": {
+      "name": "SinkholeSafe",
+      "subtitle": "Sinkhole map · Safety alerts",
+      "description": "View and search publicly reported sinkhole incidents across South Korea. Get proximity alerts within 500 meters of recorded sites, track your trips with Safe Travel, and review or follow your saved routes. The app also supports favorites, reporting, and shortcuts to emergency services.",
+      "features": [
+        "Safe Travel records routes, distances, and travel times for My Routes. Reopen a saved route, follow it with off-route alerts, or check for changes in nearby incident records.",
+        "View publicly reported sinkhole locations and incident details on the map.",
+        "Search by province, city, district, neighborhood, or street address.",
+        "Get proximity alerts within 500 meters of recorded sites with background location enabled.",
+        "Save favorite places and quickly open them on the map.",
+        "View incident reports and call or text 112 or 119 in South Korea.",
+        "Customize alert sounds and quiet hours.",
+        "Get periodic updates to incident records.",
+        "Incident addresses and coordinates are cross-checked against multiple map sources."
+      ]
+    },
     "googlePlay": "https://play.google.com/store/apps/details?id=com.sinkholesafe.app",
-    "appStore": ""
+    "appStore": "https://apps.apple.com/kr/app/idXXXXXXXXX"
   },
   { "id": "app002", "name": "App 002", "icon": "forGit/zentide_notService.png" },
   { "id": "app003", "name": "App 003", "icon": "forGit/zentide_notService.png" },

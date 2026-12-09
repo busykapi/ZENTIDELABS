@@ -47,6 +47,48 @@ if (legalPage) {
 const languageMenu = document.querySelector('.language-menu');
 if (languageMenu) {
   const translations = new Map(Object.entries({
+    "모바일 앱 · 웹 · 소프트웨어 개발 스튜디오": "Mobile App, Web & Software Studio",
+    "앱 정보를 찾을 수 없습니다.": "App details could not be found.",
+    "← 제품 목록": "← Products",
+    "불러오는 중…": "Loading…",
+    "앱 화면 미리보기": "App preview",
+    "이전 앱 화면": "Previous screenshot",
+    "다음 앱 화면": "Next screenshot",
+    "플랫폼": "Platform",
+    "카테고리": "Category",
+    "상태": "Status",
+    "사용 기술": "Technology",
+    "주요 기능": "Key features",
+    "싱크홀세이프 주요 기능": "SinkholeSafe features",
+    "안전이동": "Safe Travel",
+    "닫기": "Close",
+    "앱 화면 확대": "Enlarged app screenshot",
+    "지도에서 안전이동을 시작하면 주변 싱크홀 사고 이력을 살피면서 경로를 기록할 수 있어요.": "Start Safe Travel from the map to record your route and check nearby sinkhole history.",
+    "이동 시작": "Start a trip",
+    "안전이동을 켜고 출발하세요.": "Turn on Safe Travel before you set out.",
+    "내 길 기록": "Record a route",
+    "이동 경로·거리·시간을 기록하고, 이동을 마치면 내 길에 저장할 수 있어요.": "Record your route, distance, and travel time, then save the trip to My Routes.",
+    "내 길에서 다시 보기": "Reopen a saved route",
+    "이동을 끝내면 저장한 경로를 지도에서 다시 열 수 있어요.": "Open a saved route on the map after finishing a trip.",
+    "내 길 따라가기": "Follow a saved route",
+    "저장한 길과 현재 이동 경로를 지도에서 함께 보고, 길을 벗어나면 알림을 받을 수 있어요.": "See the saved route alongside your current path and receive an alert if you stray from it.",
+    "내 길 점검": "Check a saved route",
+    "저장한 길 주변의 최신 싱크홀 사고 이력을 이전 점검 결과와 비교해 달라진 내용을 확인할 수 있어요.": "Compare the latest published sinkhole incidents near your saved route with your previous check.",
+    "이동이 멈추고 안내에 응답하지 않으면 안전이동은 자동으로 종료돼요.": "Safe Travel ends automatically if you stop moving and do not respond to the prompt.",
+    "앱에서 사고 검색": "Search incidents in the app",
+    "지도에서 돋보기를 누르고 지역이나 주소를 검색하면 해당 지역의 사고 이력을 찾아볼 수 있어요.": "Tap the magnifier and search for an area or address to find local incident records.",
+    "주변 사고 확인": "Check nearby incidents",
+    "지도에서 사고 위치와 상세정보를 확인하고, 반경 500m 이내 사고 지역에 진입하면 알림을 받을 수 있어요.": "View incident locations and details on the map and get an alert when you come within 500 meters of a recorded site.",
+    "즐겨찾기": "Favorites",
+    "자주 확인하는 장소를 저장하고, 다시 열 때 지도에서 바로 찾을 수 있어요.": "Save places you check often and quickly find them on the map later.",
+    "신고 및 긴급 연락": "Reports and emergency contacts",
+    "신고 내역을 확인하고, 필요할 때 112·119 전화나 문자로 연결할 수 있어요.": "Review reports and call or text 112 or 119 in South Korea when needed.",
+    "지역별 싱크홀 발생 이력을 찾는 앱 검색 화면": "In-app search for sinkhole incidents by region",
+    "싱크홀 사고 위치와 상세정보가 표시된 지도": "Map showing a sinkhole incident and its details",
+    "관심 장소와 이동 버튼이 표시된 즐겨찾기 목록": "Favorites list with saved places",
+    "신고 내역과 112·119 전화 및 문자 연결 버튼": "Report history with 112 and 119 call and text buttons",
+    "Google Play에서 다운로드": "Download on Google Play",
+    "App Store에서 보기": "View on the App Store",
     '홈': 'Home',
     '회사소개': 'About',
     '회사 소개': 'About',
@@ -63,7 +105,7 @@ if (languageMenu) {
     '내일의 변화를': 'We build',
     '개발합니다.': 'what comes next.',
     '사이트 검색': 'Search the site',
-    '앱, 개발 분야, 회사 정보 검색': 'Search apps, services, and company information',
+    '제품, 개발 분야, 회사 소개 검색': 'Search products, development, and about us',
     '검색': 'Search',
     '제품 보기': 'View software',
     '일상에 필요한 기술을 구현합니다.': 'We build technology for everyday life.',
@@ -145,7 +187,7 @@ if (languageMenu) {
       .map(name => [element, name, element.getAttribute(name)])
       .filter(([, , value]) => translations.has(value)));
   const originalTitle = document.title;
-  const englishTitle = document.querySelector('main').dataset.titleEn || 'ZENTIDE LABS : Mobile Software Development';
+  const englishTitle = document.querySelector('main')?.dataset.titleEn || 'ZENTIDE LABS : Mobile Software Development';
   const languageLabel = languageMenu.querySelector('.language-current');
 
   function setLanguage(language) {
@@ -162,6 +204,7 @@ if (languageMenu) {
     for (const button of languageMenu.querySelectorAll('[data-language]')) {
       button.setAttribute('aria-pressed', String(button.dataset.language === language));
     }
+    document.dispatchEvent(new Event('site-language-change'));
   }
 
   const savedLanguage = localStorage.getItem('zentide-language');
@@ -247,6 +290,8 @@ if (route && heroVideo) {
   }
 
   heroVideo.addEventListener('ended', () => {
+    const playbackToggle = hero.querySelector('.motion-toggle');
+    if (playbackToggle?.dataset.playing === 'false' || reducedMotion.matches) return;
     heroVideo.currentTime = loopResumeTime;
     syncRoute(loopResumeTime);
     heroVideo.play().catch(syncPlayback);

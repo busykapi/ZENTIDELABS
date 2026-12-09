@@ -19,7 +19,7 @@ function plusSlides1(n) {
 
 // Next2/previous2 controls
 function plusSlides2(n) {
-  const lastPage = Math.max(0, Math.ceil(apps2.length / getPageSize()) - 1);
+  const lastPage = Math.max(0, Math.ceil(filterProducts(apps2).length / getPageSize()) - 1);
   currentPage2 = Math.max(0, Math.min(lastPage, currentPage2 + n));
   renderApps2();
 }
@@ -83,6 +83,69 @@ let currentPage2 = 0;
 
 const grid = document.getElementById("appGrid");
 const grid2 = document.getElementById("appGrid2");
+const productQuery = document.getElementById("product-query");
+const productStatus = document.getElementById("product-search-status");
+
+let submittedQuery = "";
+let productsLoaded = false;
+
+function filterProducts(products, query = submittedQuery) {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return products.filter(product => {
+    const aliases = product.id === "app001" ? "싱크홀 세이프 sinkholesafe sinkhole safe" : "";
+    const searchable = [product.name, product.id, product.subtitle, aliases].join(" ").toLowerCase();
+    return terms.every(term => searchable.includes(term));
+  });
+}
+
+const searchPreview = document.getElementById("product-search-preview");
+
+function renderSearchPreview() {
+  const query = productQuery.value.trim();
+  searchPreview.replaceChildren();
+  if (query && productsLoaded) {
+    const matches = [...filterProducts(apps, query), ...filterProducts(apps2, query)];
+    for (const product of matches.slice(0, 5)) {
+      const item = document.createElement("li");
+      if (product.status === "Released") {
+        const link = document.createElement("a");
+        link.href = `appDetail.html?id=${encodeURIComponent(product.id)}`;
+        link.textContent = product.name;
+        item.append(link);
+      } else {
+        item.textContent = product.name;
+      }
+      searchPreview.append(item);
+    }
+  }
+  searchPreview.hidden = !searchPreview.childElementCount;
+}
+
+productQuery.addEventListener("input", renderSearchPreview);
+productQuery.addEventListener("focus", renderSearchPreview);
+document.getElementById("product-search-form").addEventListener("keydown", event => {
+  if (event.key === "Escape") searchPreview.hidden = true;
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest("#product-search-form")) searchPreview.hidden = true;
+});
+
+document.getElementById("product-search-form").addEventListener("submit", event => {
+  event.preventDefault();
+  submittedQuery = productQuery.value.trim();
+  searchPreview.hidden = true;
+  if (productsLoaded) renderProductSearch();
+});
+
+function renderProductSearch() {
+  currentPage = 0;
+  currentPage2 = 0;
+  renderApps();
+  renderApps2();
+  const count = filterProducts(apps).length + filterProducts(apps2).length;
+  productStatus.hidden = !submittedQuery;
+  productStatus.textContent = count ? `검색 결과 ${count}개` : "일치하는 제품이 없습니다. 제품 이름을 확인해 주세요.";
+}
 
 
 function getPageSize() {
@@ -113,14 +176,15 @@ async function initApps2() {
 function renderApps() {
   if (!grid) return;
 
+  const filteredApps = filterProducts(apps);
   const pageSize = getPageSize();
-  const lastPage = Math.max(0, Math.ceil(apps.length / pageSize) - 1);
+  const lastPage = Math.max(0, Math.ceil(filteredApps.length / pageSize) - 1);
   currentPage = Math.min(currentPage, lastPage);
   document.querySelector('#prevBtn').disabled = currentPage === 0;
   document.querySelector('#nextBtn').disabled = currentPage === lastPage;
   const start = currentPage * pageSize;
   const end = start + pageSize;
-  const pageApps = apps.slice(start, end);
+  const pageApps = filteredApps.slice(start, end);
 
   grid.innerHTML = pageApps.map(app => `
     <a class="item"
@@ -134,20 +198,22 @@ function renderApps() {
       </div>
 
       <p class="name">${app.name}</p>
+      ${app.status === "Released" ? '<span class="product-detail-link">앱 상세 보기 <span aria-hidden="true"></span></span>' : ''}
     </a>
   `).join("");
 }
 function renderApps2() {
   if (!grid2) return;
 
+  const filteredWeb = filterProducts(apps2);
   const pageSize2 = getPageSize();
-  const lastPage = Math.max(0, Math.ceil(apps2.length / pageSize2) - 1);
+  const lastPage = Math.max(0, Math.ceil(filteredWeb.length / pageSize2) - 1);
   currentPage2 = Math.min(currentPage2, lastPage);
   document.querySelector('.prev2').disabled = currentPage2 === 0;
   document.querySelector('.next2').disabled = currentPage2 === lastPage;
   const start2 = currentPage2 * pageSize2;
   const end2 = start2 + pageSize2;
-  const pageApps2 = apps2.slice(start2, end2);
+  const pageApps2 = filteredWeb.slice(start2, end2);
 
   grid2.innerHTML = pageApps2.map(app2 => `
     <a class="item" href="detail.html?id=${encodeURIComponent(app2.id)}">
@@ -182,7 +248,7 @@ document.addEventListener("click", (e) => {
 
 // 슬라이드 화살표랑 연결
 function nextPage() {
-  const totalPages = Math.ceil(apps.length / getPageSize());
+  const totalPages = Math.ceil(filterProducts(apps).length / getPageSize());
   if (currentPage < totalPages - 1) {
     currentPage++;
     renderApps();
@@ -202,6 +268,9 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   // 2) 앱 슬라이드/섹션 첫 화면 보이게
   showSlides1(1);
+  productsLoaded = true;
+  if (submittedQuery) renderProductSearch();
+  else if (document.activeElement === productQuery) renderSearchPreview();
 
 });
 

@@ -6,14 +6,13 @@
 <link rel="icon" href="favicon.ico">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZENTIDE LABS : 제품</title>
-
 <link rel="stylesheet" href="forGit/works.css">
 <link rel="stylesheet" href="forGit/main.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion/motion.css">
-<link rel="stylesheet" href="integrated.css">
+<link rel="stylesheet" href="integrated.css?v=search-width">
 <script src="site.js" defer></script>
-<script src="forGit/works.js" defer></script>
+<script src="forGit/works.js?v=search-width" defer></script>
 <script src="integrated.js" defer></script>
 <meta name="google-site-verification" content="xVqZtrWP_luhLu9WNsSm22ejbNf_eYeeBIQbfuIgtlI" />
 <meta name="naver-site-verification" content="f0f0ecfc3ecf64d91ab83222ae9db885262aa112" />
@@ -149,6 +148,15 @@
               <p></p>
             </header>
             <div style="margin-left:2em; margin-right:2em;" >
+              <form class="product-filter" id="product-search-form" role="search" aria-label="제품 검색">
+                <label for="product-query">검색</label>
+                <div class="product-search-controls">
+                  <input id="product-query" type="search" placeholder="앱·웹 제품 이름 검색" autocomplete="off">
+                  <button type="submit" aria-label="검색"><i aria-hidden="true"></i></button>
+                </div>
+                <ul id="product-search-preview" class="product-search-preview" aria-label="검색 결과 미리보기" hidden></ul>
+                <p id="product-search-status" role="status" hidden></p>
+              </form>
               <h3 id="mobileWorks" class="section-title">모바일 (Mobile)</h3>
               <section class="slideshow-container">
                 <div><button type="button" class="prev1" id="prevBtn" aria-label="Previous" onclick="plusSlides1(-1)">&#10094;</button></div>

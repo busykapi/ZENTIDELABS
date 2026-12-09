@@ -1,7 +1,9 @@
 const scene = document.querySelector('.motion-scene');
 const toggle = document.querySelector('.motion-toggle');
 const video = scene instanceof HTMLVideoElement ? scene : null;
-let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let playing = !reducedMotion.matches;
+let userPaused = false;
 
 function showState() {
   toggle.setAttribute('aria-label', playing ? '배경 움직임 일시정지' : '배경 움직임 재생');
@@ -16,6 +18,9 @@ function showState() {
 function updatePlayback() {
   if (video) {
     if (playing) {
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
       video.play().catch(error => {
         if (error.name === 'AbortError') return;
         playing = false;
@@ -32,6 +37,7 @@ function updatePlayback() {
 
 toggle.addEventListener('click', () => {
   playing = !playing;
+  userPaused = !playing;
   scene.classList.add('user-play');
   updatePlayback();
 });
@@ -65,6 +71,35 @@ if (portraitSource) {
     selectSource();
     updatePlayback();
   });
+}
+
+if (video) {
+  let restoreTimer;
+  const canAutoplay = () =>
+    !userPaused && !reducedMotion.matches && document.visibilityState !== 'hidden';
+
+  function retryAutoplay() {
+    if (!canAutoplay() || (!video.paused && !video.ended)) return;
+    playing = true;
+    updatePlayback();
+  }
+
+  function restorePlayback() {
+    if (!canAutoplay()) return;
+    // A cached page can report that playback is active while its media is suspended.
+    // Restart the playback session after the browser finishes restoring the page.
+    video.pause();
+    playing = true;
+    updatePlayback();
+  }
+
+  video.addEventListener('canplay', retryAutoplay);
+  window.addEventListener('pageshow', event => {
+    clearTimeout(restoreTimer);
+    restoreTimer = setTimeout(event.persisted ? restorePlayback : retryAutoplay, 0);
+  });
+  window.addEventListener('pagehide', () => clearTimeout(restoreTimer));
+  document.addEventListener('visibilitychange', retryAutoplay);
 }
 
 toggle.hidden = false;

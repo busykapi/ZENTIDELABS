@@ -81,41 +81,42 @@ document.addEventListener("DOMContentLoaded", () => {
        화면 렌더링
     ======================================== */
 
+    function renderLocalizedDetails() {
+        if (!currentApp) return;
+        const english = document.documentElement.lang === "en";
+        const sinkholeSafe = currentApp.id === "app001";
+        const copy = english ? currentApp.english || currentApp : currentApp;
+        const heading = sinkholeSafe
+            ? (english ? "SinkholeSafe - Sinkhole Map" : "싱크홀세이프 - 싱크홀 지도")
+            : copy.name;
+        document.title = `ZENTIDE LABS : ${heading}`;
+        document.getElementById("appName").textContent = heading;
+        document.getElementById("appSubTitle").textContent = copy.subtitle || "";
+        document.getElementById("appDescription").textContent = copy.description || "";
+        document.getElementById("appPlatform").textContent = sinkholeSafe
+            ? "Android / iOS"
+            : currentApp.platform || "-";
+        document.getElementById("appCategory").textContent = sinkholeSafe
+            ? (english ? "Personal safety · Maps" : "생활 안전 · 지도")
+            : currentApp.category || "-";
+        document.getElementById("appStatus").textContent = sinkholeSafe
+            ? (english ? "Released" : "출시")
+            : currentApp.status || "-";
+
+        const features = (copy.features || []).map(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            return li;
+        });
+        document.getElementById("appFeatures").replaceChildren(...features);
+        document.getElementById("appIcon").alt = english ? `${copy.name} icon` : `${copy.name} 앱 아이콘`;
+        for (const [index, image] of Array.from(screenContainer.children).entries()) {
+            image.alt = english ? `${copy.name} screenshot ${index + 1}` : `${copy.name} 앱 화면 ${index + 1}`;
+        }
+    }
+
     function renderApp() {
-
-        document.title =
-            `${currentApp.name} | ZENTIDE LABS`;
-
-
-        document.getElementById("appName")
-            .textContent =
-            currentApp.name || "";
-
-
-        document.getElementById("appSubTitle")
-            .textContent =
-            currentApp.subtitle || "";
-
-
-        document.getElementById("appDescription")
-            .textContent =
-            currentApp.description || "";
-
-
-        document.getElementById("appPlatform")
-            .textContent =
-            currentApp.platform || "-";
-
-
-        document.getElementById("appCategory")
-            .textContent =
-            currentApp.category || "-";
-
-
-        document.getElementById("appStatus")
-            .textContent =
-            currentApp.status || "-";
-
+        document.getElementById("sinkhole-guide").hidden = currentApp.id !== "app001";
 
         /* 아이콘 */
 
@@ -147,25 +148,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        /* FEATURES */
-
-        const featureContainer =
-            document.getElementById("appFeatures");
-
-        featureContainer.innerHTML = "";
-
-        (currentApp.features || []).forEach(item => {
-
-            const li =
-                document.createElement("li");
-
-            li.textContent = item;
-
-            featureContainer.appendChild(li);
-
-        });
-
-
         /* STORE */
 
         setStoreLink(
@@ -182,6 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
         /* 스크린샷 */
 
         renderScreens();
+        renderLocalizedDetails();
 
 
         loading.hidden = true;
@@ -255,9 +238,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.createElement("img");
 
             img.src = src;
+            img.draggable = false;
 
             img.alt =
-                `${currentApp.name} screenshot ${index + 1}`;
+                `${currentApp.name} 앱 화면 ${index + 1}`;
 
             img.loading =
                 index === 0 ? "eager" : "lazy";
@@ -478,6 +462,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+
+    document.addEventListener("site-language-change", renderLocalizedDetails);
+
+    const viewer = document.getElementById("guide-image-viewer");
+    const enlargedImage = viewer.querySelector("img");
+    for (const button of document.querySelectorAll(".guide-image-button")) {
+        button.addEventListener("click", () => {
+            const thumbnail = button.querySelector("img");
+            const feature = button.closest("figure").querySelector("h3").textContent.trim();
+            const section = document.getElementById("sinkhole-guide-title").textContent.trim();
+            const title = `${section} > ${feature}`;
+            const source = thumbnail.currentSrc || thumbnail.src;
+            const width = Math.min(560, screen.availWidth);
+            const height = Math.min(900, screen.availHeight);
+            const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
+            const top = Math.round(window.screenY + (window.outerHeight - height) / 2);
+            const url = new URL("feature-preview.html", location.href);
+            url.search = new URLSearchParams({
+                title,
+                alt: thumbnail.alt,
+                image: new URL(source).pathname.split("/").at(-1),
+                lang: document.documentElement.lang
+            });
+            const popup = window.open(url.href, "_blank",
+                `popup,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`);
+
+            if (!popup) {
+                viewer.querySelector("h2").textContent = title;
+                enlargedImage.src = source;
+                enlargedImage.alt = thumbnail.alt;
+                viewer.showModal();
+            }
+        });
+    }
 
     loadApp();
 

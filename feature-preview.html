@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>싱크홀세이프 주요 기능</title>
+  <style>
+    body{margin:0;padding:16px;background:#101b25;color:#edf6fc;text-align:center;font-family:system-ui,sans-serif}
+    h1{margin:0 0 12px;font-size:1.125rem}
+    img{display:block;height:auto;width:auto;max-width:100%;max-height:76vh;max-height:max(100px,calc(100dvh - 120px));margin:auto}
+    img[hidden]{display:none}
+    button{margin-top:12px;min-height:40px;padding:0 22px;border:1px solid #526779;border-radius:7px;background:#1c2e3d;color:inherit;font:inherit;cursor:pointer}
+    button:hover{background:#2c4356}
+  </style>
+</head>
+<body>
+  <h1>싱크홀세이프 주요 기능</h1>
+  <img alt="" hidden>
+  <p id="image-error" hidden></p>
+  <button type="button">닫기</button>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const english = query.get("lang") === "en";
+    document.documentElement.lang = english ? "en" : "ko";
+    const title = query.get("title") || (english ? "SinkholeSafe features" : "싱크홀세이프 주요 기능");
+    document.title = title;
+    document.querySelector("h1").textContent = title;
+
+    const image = document.querySelector("img");
+    const error = document.querySelector("#image-error");
+    function showError() {
+      image.hidden = true;
+      error.textContent = english ? "This screenshot is unavailable." : "이미지를 불러올 수 없습니다.";
+      error.hidden = false;
+    }
+    const filename = query.get("image");
+    if (/^SinkholeSafe_[1-5]\.webp$/.test(filename || "")) {
+      image.alt = query.get("alt") || title;
+      image.addEventListener("error", showError, { once: true });
+      image.src = "forGit/apps/sinkholeSafe/" + filename;
+      image.hidden = false;
+    } else {
+      showError();
+    }
+
+    const closeButton = document.querySelector("button");
+    closeButton.textContent = english ? "Close" : "닫기";
+    closeButton.addEventListener("click", () => window.close());
+    window.opener = null;
+  </script>
+</body>
+</html>
